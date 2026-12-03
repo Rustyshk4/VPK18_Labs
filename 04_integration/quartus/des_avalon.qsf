@@ -1,0 +1,46 @@
+# Complete DES Avalon-MM IP, laboratory 4. No testbench files in synthesis.
+set_global_assignment -name FAMILY "Stratix II"
+set_global_assignment -name DEVICE EP2S15F484C3
+set_global_assignment -name TOP_LEVEL_ENTITY des_regmap_wrapper
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "9.1 SP2"
+set_global_assignment -name SDC_FILE des_avalon.sdc
+set_global_assignment -name USE_TIMEQUEST_TIMING_ANALYZER ON
+set_global_assignment -name AUTO_RAM_TO_LCELL_CONVERSION OFF
+set_global_assignment -name SEARCH_PATH ".."
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/avalon_mm_intf.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../generated/des_regs_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../generated/des_regs.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_regmap_wrapper.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_reg_ce.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_ip.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_fp.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_e.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_p.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_pc1.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_pc2.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_rotl28.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/s_box.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_keygen.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/key_scheduler.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/f_function.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_round.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_packet_ctrl.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_input_ram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_result_fifo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_result_reader.sv
+set_global_assignment -name MIF_FILE ../rom/sbox1.mif
+set_global_assignment -name MIF_FILE ../rom/sbox2.mif
+set_global_assignment -name MIF_FILE ../rom/sbox3.mif
+set_global_assignment -name MIF_FILE ../rom/sbox4.mif
+set_global_assignment -name MIF_FILE ../rom/sbox5.mif
+set_global_assignment -name MIF_FILE ../rom/sbox6.mif
+set_global_assignment -name MIF_FILE ../rom/sbox7.mif
+set_global_assignment -name MIF_FILE ../rom/sbox8.mif
+
+set_global_assignment -name LAST_QUARTUS_VERSION "9.1 SP2"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name LL_ROOT_REGION ON -section_id "Root Region"
+set_global_assignment -name LL_MEMBER_STATE LOCKED -section_id "Root Region"
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

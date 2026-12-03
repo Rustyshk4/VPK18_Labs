@@ -1,0 +1,5 @@
+peakrdl-cli==1.4.0
+peakrdl-regblock==1.1.1
+peakrdl-html==2.11.0
+systemrdl-compiler==1.29.3
+pyslang==12.2.0

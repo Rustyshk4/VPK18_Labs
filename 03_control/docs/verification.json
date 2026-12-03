@@ -1,0 +1,9 @@
+{
+  "controller_icarus": "PASS: 30 checks, 3 completed packets, reset abort",
+  "core_rtl_unchanged": true,
+  "modelsim_controller": "Not run here",
+  "quartus_controller": "Not run here",
+  "prior_register_modelsim": "User confirmed 79 checks",
+  "prior_register_quartus": "User confirmed Analysis & Synthesis success",
+  "scope": "packet controller plus real core; RAM/FIFO/RESULT/Avalon integration not yet implemented"
+}

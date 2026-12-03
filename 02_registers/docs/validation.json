@@ -1,0 +1,213 @@
+{
+  "rdl_elaboration": "PASS",
+  "map_contract": "PASS",
+  "sv_elaboration_slang": "PASS",
+  "sv_diagnostics": 0,
+  "modelsim_simulation": "NOT RUN HERE",
+  "quartus_9_1": "NOT RUN HERE",
+  "iverilog": "Unsupported unpacked structs; not used for this block",
+  "integration": "Instructor-style wrapper included; not connected to DES core yet",
+  "mem_depth": 256,
+  "register_addresses": {
+    "version": "0x0",
+    "reset_control": "0x4",
+    "start_command": "0x8",
+    "status": "0xc",
+    "error_flags": "0x10",
+    "irq_enable": "0x14",
+    "key_lo": "0x18",
+    "key_hi": "0x1c",
+    "block_count": "0x20",
+    "result_lo": "0x24",
+    "result_hi": "0x28",
+    "capacity": "0x2c",
+    "data_ram": "0x1000"
+  },
+  "fields": {
+    "version": [
+      {
+        "name": "minor",
+        "low": 0,
+        "high": 15,
+        "sw": "r",
+        "hw": "r"
+      },
+      {
+        "name": "major",
+        "low": 16,
+        "high": 31,
+        "sw": "r",
+        "hw": "r"
+      }
+    ],
+    "reset_control": [
+      {
+        "name": "soft_reset",
+        "low": 0,
+        "high": 0,
+        "sw": "rw",
+        "hw": "r"
+      }
+    ],
+    "start_command": [
+      {
+        "name": "start_req",
+        "low": 0,
+        "high": 0,
+        "sw": "w",
+        "hw": "r"
+      }
+    ],
+    "status": [
+      {
+        "name": "ready",
+        "low": 0,
+        "high": 0,
+        "sw": "r",
+        "hw": "w"
+      },
+      {
+        "name": "busy",
+        "low": 1,
+        "high": 1,
+        "sw": "r",
+        "hw": "w"
+      },
+      {
+        "name": "done",
+        "low": 2,
+        "high": 2,
+        "sw": "r",
+        "hw": "w"
+      },
+      {
+        "name": "result_available",
+        "low": 3,
+        "high": 3,
+        "sw": "r",
+        "hw": "w"
+      },
+      {
+        "name": "result_hi_pending",
+        "low": 4,
+        "high": 4,
+        "sw": "r",
+        "hw": "w"
+      },
+      {
+        "name": "error",
+        "low": 5,
+        "high": 5,
+        "sw": "r",
+        "hw": "w"
+      }
+    ],
+    "error_flags": [
+      {
+        "name": "invalid_block_count",
+        "low": 0,
+        "high": 0,
+        "sw": "rw",
+        "hw": "r"
+      },
+      {
+        "name": "start_rejected",
+        "low": 1,
+        "high": 1,
+        "sw": "rw",
+        "hw": "r"
+      },
+      {
+        "name": "write_while_busy",
+        "low": 2,
+        "high": 2,
+        "sw": "rw",
+        "hw": "r"
+      },
+      {
+        "name": "result_empty",
+        "low": 3,
+        "high": 3,
+        "sw": "rw",
+        "hw": "r"
+      },
+      {
+        "name": "result_read_order",
+        "low": 4,
+        "high": 4,
+        "sw": "rw",
+        "hw": "r"
+      }
+    ],
+    "irq_enable": [
+      {
+        "name": "done_ie",
+        "low": 0,
+        "high": 0,
+        "sw": "rw",
+        "hw": "r"
+      }
+    ],
+    "key_lo": [
+      {
+        "name": "value",
+        "low": 0,
+        "high": 31,
+        "sw": "rw",
+        "hw": "r"
+      }
+    ],
+    "key_hi": [
+      {
+        "name": "value",
+        "low": 0,
+        "high": 31,
+        "sw": "rw",
+        "hw": "r"
+      }
+    ],
+    "block_count": [
+      {
+        "name": "value",
+        "low": 0,
+        "high": 31,
+        "sw": "rw",
+        "hw": "r"
+      }
+    ],
+    "result_lo": [
+      {
+        "name": "data",
+        "low": 0,
+        "high": 31,
+        "sw": "r",
+        "hw": "w"
+      }
+    ],
+    "result_hi": [
+      {
+        "name": "data",
+        "low": 0,
+        "high": 31,
+        "sw": "r",
+        "hw": "w"
+      }
+    ],
+    "capacity": [
+      {
+        "name": "depth",
+        "low": 0,
+        "high": 31,
+        "sw": "r",
+        "hw": "r"
+      }
+    ]
+  },
+  "tools": {
+    "peakrdl-cli": "1.4.0",
+    "peakrdl-regblock": "1.1.1",
+    "peakrdl-html": "2.11.0",
+    "systemrdl-compiler": "1.29.3",
+    "pyslang": "12.2.0"
+  }
+}

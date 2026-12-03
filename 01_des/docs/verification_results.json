@@ -1,0 +1,19 @@
+{
+  "simulator": "Icarus Verilog 14.0 (devel)",
+  "language_mode": "-g2005-sv -Wall",
+  "rtl_sources": 22,
+  "test_suites": {
+    "tb_rom": "PASS",
+    "tb_des_core": "PASS",
+    "tb_des_verify": "PASS",
+    "tb_des_demo": "PASS"
+  },
+  "stream_vectors": 1024,
+  "keys": 8,
+  "rom_entries": 512,
+  "corrected_original_rom_entries": 44,
+  "quartus_9_1_run": false,
+  "modelsim_run": false,
+  "timing_closure_verified": false,
+  "scope": "DES compute core and single-block lab-2 test wrapper; Avalon/RAM/FIFO integration is a later step"
+}

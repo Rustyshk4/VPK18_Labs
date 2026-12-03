@@ -1,0 +1,152 @@
+{
+  "book": "Bruce Schneier, Applied Cryptography, Second Edition, 1996",
+  "isbn": "0471128457",
+  "chapter": "12.2 Description of DES",
+  "book_url": "https://vpb.smallyu.net/%5BType%5D%20books/Applied%20Cryptography%20-%20B%20Schneier.pdf",
+  "total_entries_checked": 840,
+  "differences": 0,
+  "tables": [
+    {
+      "block": "IP",
+      "book_table": "12.1",
+      "pdf_page": 380,
+      "entries": 64,
+      "rtl": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "PC1",
+      "book_table": "12.2",
+      "pdf_page": 381,
+      "entries": 56,
+      "rtl": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "PC2",
+      "book_table": "12.4",
+      "pdf_page": 382,
+      "entries": 48,
+      "rtl": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "E",
+      "book_table": "12.5",
+      "pdf_page": 384,
+      "entries": 48,
+      "rtl": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "P",
+      "book_table": "12.7",
+      "pdf_page": 386,
+      "entries": 32,
+      "rtl": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "FP",
+      "book_table": "12.8",
+      "pdf_page": 387,
+      "entries": 64,
+      "rtl": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "key shifts",
+      "book_table": "12.3",
+      "pdf_page": 382,
+      "entries": 16,
+      "rtl": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "S1",
+      "book_table": "12.6",
+      "pdf_pages": [
+        384,
+        385
+      ],
+      "entries": 64,
+      "rom_raw_address": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "S2",
+      "book_table": "12.6",
+      "pdf_pages": [
+        384,
+        385
+      ],
+      "entries": 64,
+      "rom_raw_address": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "S3",
+      "book_table": "12.6",
+      "pdf_pages": [
+        385
+      ],
+      "entries": 64,
+      "rom_raw_address": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "S4",
+      "book_table": "12.6",
+      "pdf_pages": [
+        385
+      ],
+      "entries": 64,
+      "rom_raw_address": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "S5",
+      "book_table": "12.6",
+      "pdf_pages": [
+        385
+      ],
+      "entries": 64,
+      "rom_raw_address": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "S6",
+      "book_table": "12.6",
+      "pdf_pages": [
+        385
+      ],
+      "entries": 64,
+      "rom_raw_address": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "S7",
+      "book_table": "12.6",
+      "pdf_pages": [
+        385
+      ],
+      "entries": 64,
+      "rom_raw_address": "MATCH",
+      "model": "MATCH"
+    },
+    {
+      "block": "S8",
+      "book_table": "12.6",
+      "pdf_pages": [
+        385
+      ],
+      "entries": 64,
+      "rom_raw_address": "MATCH",
+      "model": "MATCH"
+    }
+  ],
+  "sbox_implementation": "8 standalone ROM modules, each declaring its own 64 x 4 array and a literal readmemb filename; 128 instances after 16-round elaboration",
+  "final_swap_and_feistel": "MATCH",
+  "quartus_physical_rom_mapping": "not yet compiled in Quartus",
+  "modelsim_required_by_lab": "not yet run in ModelSim"
+}

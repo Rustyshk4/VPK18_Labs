@@ -1,0 +1,11 @@
+{
+  "core_rom_stream_wrapper_demo": "PASS Icarus, explicit +batch",
+  "controller": "PASS Icarus: 30 checks; prior ModelSim PASS confirmed by user",
+  "register_sv": "Slang compile PASS; prior ModelSim 79 checks and Quartus A&S confirmed by user",
+  "default_hold": "PASS: demo and packet test still active with results at 25 us, no +batch",
+  "rtl_changes": "Added separate 04_integration; previous core, generated regs and controller unchanged",
+  "text_simulation_logs": false,
+  "full_ram_fifo_avalon_integration": "Implemented; user confirmed ModelSim 18/157 checks and full Quartus with shown positive timing at 100 MHz on 2026-11-23",
+  "path_dispatch": "PASS: Tcl 8.6.12 with ModelSim command stubs; all 3 launchers, absolute libraries, source file paths. Actual GUI not run here.",
+  "lab4_user_evidence": "04_integration/verification.json"
+}

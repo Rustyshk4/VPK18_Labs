@@ -1,0 +1,7 @@
+{
+  "vectors": 1024,
+  "keys": 8,
+  "vectors_per_key": 128,
+  "external_check": "OpenSSL-backed cryptography TripleDES(K,K,K): 1024/1024 match",
+  "known_answers": 3
+}

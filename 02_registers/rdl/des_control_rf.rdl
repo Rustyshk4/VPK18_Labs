@@ -1,0 +1,152 @@
+// Registers grouped as in the instructor quick-start guide.
+regfile des_control_rf #(longint unsigned MEM_DEPTH=256) {
+    name = "DES control register file";
+    desc = "Control, status, key and FIFO access registers.";
+    default regwidth=32;
+    default accesswidth=32;
+    reg {
+        name = "DES register";
+        desc = "IP version 1.0. Constant, unaffected by software reset.";
+        field { name="DES field"; sw=r; hw=r; reset=0; } minor[15:0];
+        field { name="DES field"; sw=r; hw=r; reset=1; } major[31:16];
+    } version @ 0x00;
+
+    reg {
+        name = "DES register";
+        desc = "Write 1 to hold computation, packet control, FIFO and errors in reset. Write 0 to release. Configuration and RAM are retained.";
+        field { name="DES field"; sw=rw; hw=r; reset=0; } soft_reset[0:0];
+    } reset_control @ 0x04;
+
+    reg {
+        name = "DES register";
+        desc = "Write 1 requests START. Read returns 0. Wrapper validates readiness/count, latches settings and clears DONE on accepted START.";
+        field { name="DES field"; sw=w; hw=r; reset=0; singlepulse; } start_req[0:0];
+    } start_command @ 0x08;
+    start_command.start_req->swwel = reset_control.soft_reset;
+
+    reg {
+        name = "DES register";
+        desc = "Live status from integration wrapper. READY=!soft_reset && !busy && fifo_empty && !result_hi_pending. DONE is sticky until reset/accepted START.";
+        field { name="DES field"; sw=r; hw=w; } ready[0:0];
+        field { name="DES field"; sw=r; hw=w; } busy[1:1];
+        field { name="DES field"; sw=r; hw=w; } done[2:2];
+        field { name="DES field"; sw=r; hw=w; } result_available[3:3];
+        field { name="DES field"; sw=r; hw=w; } result_hi_pending[4:4];
+        field { name="DES field"; sw=r; hw=w; } error[5:5];
+    } status @ 0x0C;
+
+    // Hardware sets one flag per detected event; software clears by writing 1.
+    // During soft_reset the wrapper MUST hold every hwset input low.
+    reg {
+        name = "DES register";
+        desc = "Sticky errors, write-one-to-clear. Hardware event takes priority over W1C. Software reset clears all flags; wrapper suppresses events while reset is held.";
+        field error_bit {
+            sw=rw; hw=r; reset=0; onwrite=woclr; hwset;
+            hwclr; precedence=hw;
+        };
+        error_bit invalid_block_count[0:0];
+        error_bit start_rejected[1:1];
+        error_bit write_while_busy[2:2];
+        error_bit result_empty[3:3];
+        error_bit result_read_order[4:4];
+    } error_flags @ 0x10;
+    error_flags.invalid_block_count->hwclr = reset_control.soft_reset;
+    error_flags.start_rejected->hwclr = reset_control.soft_reset;
+    error_flags.write_while_busy->hwclr = reset_control.soft_reset;
+    error_flags.result_empty->hwclr = reset_control.soft_reset;
+    error_flags.result_read_order->hwclr = reset_control.soft_reset;
+
+
+    reg {
+        name = "DES register";
+        desc = "DONE interrupt enable; irq = status.done && done_ie. Retained by software reset.";
+        field { name="DES field"; sw=rw; hw=r; reset=0; } done_ie[0:0];
+    } irq_enable @ 0x14;
+
+    reg config_word {
+        name="Configuration word";
+        desc = "Writes blocked while BUSY. Wrapper reports attempted writes during BUSY using WRITE_WHILE_BUSY. Retained by software reset.";
+        field { name="DES field"; sw=rw; hw=r; reset=0; swwel; swacc; } value[31:0];
+    };
+    config_word key_lo @ 0x18;
+    config_word key_hi @ 0x1C;
+    config_word block_count @ 0x20;
+    key_lo.value->swwel = status.busy;
+    key_hi.value->swwel = status.busy;
+    block_count.value->swwel = status.busy;
+
+    block_count->desc = "Number of blocks, 1..MEM_DEPTH; validated and latched on START. Zero after external reset. Writes blocked while BUSY; retained by software reset.";
+
+    reg result_word {
+        name="FIFO result half";
+        desc = "External FIFO read adapter. RESULT_LO pops/latches a 64-bit word only if no pending word exists. RESULT_HI completes reading that word. Wrapper handles empty/order errors and reset.";
+        field { name="DES field"; sw=r; hw=w; } data[31:0];
+    };
+    external result_word result_lo @ 0x24;
+    external result_word result_hi @ 0x28;
+
+    reg {
+        name = "DES register";
+        desc = "Input RAM capacity in 64-bit blocks. Elaboration-time MEM_DEPTH parameter.";
+        field { name="DES field"; sw=r; hw=r; reset=MEM_DEPTH; } depth[31:0];
+    } capacity @ 0x2C;
+
+
+    // Field documentation from the existing Excel register map.
+    version->name = "VERSION";
+    reset_control->name = "RESET";
+    start_command->name = "START";
+    status->name = "STATUS";
+    error_flags->name = "ERROR_FLAGS";
+    irq_enable->name = "IRQ_ENABLE";
+    key_lo->name = "KEY_LO";
+    key_hi->name = "KEY_HI";
+    block_count->name = "BLOCK_COUNT";
+    result_lo->name = "RESULT_LO";
+    result_hi->name = "RESULT_HI";
+    capacity->name = "CAPACITY";
+    version.major->name = "MAJOR";
+    version.major->desc = "Основная версия интерфейса: 1.";
+    version.minor->name = "MINOR";
+    version.minor->desc = "Дополнительная версия интерфейса: 0.";
+    reset_control.soft_reset->name = "SOFT_RESET";
+    reset_control.soft_reset->desc = "1 удерживает вычислительную часть и FIFO в сбросе. 0 снимает сброс. Конфигурация и RAM доступны при BUSY = 0.";
+    start_command.start_req->name = "START_REQ";
+    start_command.start_req->desc = "Запись 1 формирует одиночный запрос запуска. Команда не хранится. Чтение возвращает 0.";
+    status.ready->name = "READY";
+    status.ready->desc = "Готовность принять новый START. Проверка допустимого BLOCK_COUNT выполняется при запросе отдельно.";
+    status.busy->name = "BUSY";
+    status.busy->desc = "Подготовка ключа или обработка пакета. При остановке из-за полной FIFO остаётся 1.";
+    status.done->name = "DONE";
+    status.done->desc = "Все результаты пакета записаны в FIFO. Сохраняется до сброса или следующего принятого START.";
+    status.result_available->name = "RESULT_AVAILABLE";
+    status.result_available->desc = "В FIFO есть слово либо в буфере сохранён незавершённый результат.";
+    status.result_hi_pending->name = "RESULT_HI_PENDING";
+    status.result_hi_pending->desc = "RESULT_LO уже прочитан. Старшая половина этого слова ожидает чтения RESULT_HI.";
+    status.error->name = "ERROR";
+    status.error->desc = "Логическое ИЛИ всех используемых битов ERROR_FLAGS.";
+    error_flags.invalid_block_count->name = "INVALID_BLOCK_COUNT";
+    error_flags.invalid_block_count->desc = "Запрос START при BLOCK_COUNT = 0 или BLOCK_COUNT > MEM_DEPTH. Запуск не принимается. Флаг накопительный, очищается записью 1.";
+    error_flags.start_rejected->name = "START_REJECTED";
+    error_flags.start_rejected->desc = "Запрос START во время работы или до полного вычитывания предыдущих результатов. Во время SOFT_RESET запрос игнорируется, ошибки удерживаются в 0. Флаг накопительный, очищается записью 1.";
+    error_flags.write_while_busy->name = "WRITE_WHILE_BUSY";
+    error_flags.write_while_busy->desc = "Запись ключа, BLOCK_COUNT или RAM во время BUSY. Запись игнорируется. Флаг накопительный, очищается записью 1.";
+    error_flags.result_empty->name = "RESULT_EMPTY";
+    error_flags.result_empty->desc = "Чтение RESULT_LO при пустой FIFO и отсутствии зафиксированного слова. Возвращается 0. Флаг накопительный, очищается записью 1.";
+    error_flags.result_read_order->name = "RESULT_READ_ORDER";
+    error_flags.result_read_order->desc = "Чтение RESULT_HI без предшествующего RESULT_LO. Возвращается 0. Флаг накопительный, очищается записью 1.";
+    irq_enable.done_ie->name = "DONE_IE";
+    irq_enable.done_ie->desc = "Разрешение irq по DONE. Значение сохраняется при SOFT_RESET.";
+    key_lo.value->name = "KEY_LO";
+    key_lo.value->desc = "key[31:0]. Настройка при BUSY = 0; захват полного ключа при принятом START.";
+    key_hi.value->name = "KEY_HI";
+    key_hi.value->desc = "key[63:32]. Ключ содержит 64 входных бита, PC-1 выбирает 56 рабочих битов.";
+    block_count.value->name = "COUNT";
+    block_count.value->desc = "Целое число от 1 до MEM_DEPTH. Нулевое значение после сброса требует настройки до запуска.";
+    result_lo.data->name = "DATA";
+    result_lo.data->desc = "Младшие 32 бита зафиксированного результата. Повторное чтение до RESULT_HI не извлекает новое слово FIFO.";
+    result_hi.data->name = "DATA";
+    result_hi.data->desc = "Старшие 32 бита того же результата. Чтение завершает работу с буфером.";
+    capacity.depth->name = "DEPTH";
+    capacity.depth->desc = "Константа: ёмкость входной RAM в 64-битных блоках.";
+};

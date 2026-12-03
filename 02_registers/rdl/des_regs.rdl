@@ -1,0 +1,16 @@
+`include "des_control_rf.rdl"
+
+// Top-level address map, mirroring regfile -> addrmap in the instructor guide.
+addrmap des_regs #(longint unsigned MEM_DEPTH=256) {
+    name="DES IP address map";
+    desc="32-bit software accesses; one 64-bit key per packet.";
+    default regwidth=32;
+    default accesswidth=32;
+    des_control_rf #(.MEM_DEPTH(MEM_DEPTH)) REGS @ 0x0000;
+    external mem {
+        desc = "Input RAM window: DATA_LO[n] at 0x1000+8*n, DATA_HI[n] at 0x1004+8*n. Writes while BUSY ignored and flagged by wrapper. RAM is retained on software reset and must be initialized before START.";
+        mementries=MEM_DEPTH;
+        memwidth=64;
+        sw=rw;
+    } data_ram @ 0x1000;
+};

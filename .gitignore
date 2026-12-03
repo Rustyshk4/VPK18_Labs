@@ -1,0 +1,26 @@
+# ModelSim
+**/sim/work*/
+modelsim.ini
+transcript
+*.vstf
+*.wlf
+
+# Quartus build products
+**/quartus/db/
+**/quartus/incremental_db/
+**/quartus/output_files/
+**/quartus/*.rpt
+**/quartus/*.summary
+**/quartus/*.done
+**/quartus/*.pin
+**/quartus/*.qws
+*.sof
+*.pof
+
+# Local tooling
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+/04_integration/wlft*

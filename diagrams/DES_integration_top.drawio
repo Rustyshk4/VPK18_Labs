@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="DES IP: схема объединения регистров, управления и ядра" id="integration_top">
+    <mxGraphModel dx="1720" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" value="DES IP: схема объединения регистров, управления и ядра" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#475569;fontColor=#172033;fontSize=23;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;strokeColor=none;align=left;" vertex="1">
+          <mxGeometry x="30" y="15" width="1660" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="bus" parent="1" value="Avalon-MM&#10;32 бита данных&#10;14 бит адреса слова" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f5f5f5;strokeColor=#475569;fontColor=#172033;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;" vertex="1">
+          <mxGeometry x="35" y="170" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="regs" parent="1" value="des_regmap_wrapper&#10;Avalon interface + des_regs&#10;REGS: SystemRDL / PeakRDL&#10;KEY_LO/HI, BLOCK_COUNT&#10;START, RESET, STATUS, ERROR, IRQ" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#475569;fontColor=#172033;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;" vertex="1">
+          <mxGeometry x="325" y="125" width="320" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ram" parent="1" value="Входная RAM&#10;256 × 64 бита&#10;Доступ Avalon по 32 бита&#10;DATA_LO[n] / DATA_HI[n]" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#475569;fontColor=#172033;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;" vertex="1">
+          <mxGeometry x="325" y="445" width="250" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="reader" parent="1" value="Источник из RAM&#10;Адрес + буфер ответа&#10;valid/ready&#10;Сохраняет слово при !ready" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dae8fc;strokeColor=#475569;fontColor=#172033;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;" vertex="1">
+          <mxGeometry x="675" y="445" width="240" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="core" parent="1" value="des_core — чёрный ящик&#10;DES, 16 раундов&#10;64 регистровые ступени&#10;Один ключ на пакет" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dae8fc;strokeColor=#475569;fontColor=#172033;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;" vertex="1">
+          <mxGeometry x="1010" y="445" width="260" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fifo" parent="1" value="Выходная FIFO 64 бит&#10;wr_en = valid &amp; ready&#10;ready = !full&#10;empty / full" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#475569;fontColor=#172033;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;" vertex="1">
+          <mxGeometry x="1390" y="445" width="265" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="result" parent="1" value="Адаптер чтения результата&#10;Буфер 64 бита&#10;RESULT_LO → RESULT_HI&#10;hi_pending, empty/order errors" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dae8fc;strokeColor=#475569;fontColor=#172033;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;" vertex="1">
+          <mxGeometry x="1390" y="735" width="265" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" parent="1" value="des_packet_ctrl — реализован и проверен с des_core&#10;IDLE → LOAD_KEY → RUN → DRAIN → DONE&#10;Фиксация KEY и BLOCK_COUNT по принятому START&#10;Счётчики реальных входных/выходных передач&#10;READY / BUSY / DONE; START_REJECTED / INVALID_COUNT" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#475569;fontColor=#172033;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;" vertex="1">
+          <mxGeometry x="675" y="770" width="595" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="irq" parent="1" value="irq = DONE &amp; IRQ_ENABLE&#10;Программное управление&#10;Общий домен i_clk" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#475569;fontColor=#172033;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;" vertex="1">
+          <mxGeometry x="325" y="800" width="250" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="bus" target="regs" value="Запрос" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" source="regs" target="bus" value="Ответ" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" source="regs" target="ram" value="req, byte_addr, wr_data&#10;write, wr_biten" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" source="ram" target="regs" value="rd_data, rd_ack, wr_ack" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" source="ram" target="reader" value="data[63:0]&#10;valid" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" source="reader" target="ram" value="rd_addr, rd_en" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="795" y="390" />
+              <mxPoint x="450" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" parent="1" source="reader" target="core" value="data[63:0]&#10;valid" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="1" source="core" target="reader" value="o_ready" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="350" />
+              <mxPoint x="867" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" parent="1" source="core" target="fifo" value="data[63:0]&#10;valid" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" parent="1" source="fifo" target="core" value="i_ready = !full" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1522" y="310" />
+              <mxPoint x="1218" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" parent="1" source="fifo" target="result" value="read_data[63:0], empty" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" parent="1" source="result" target="fifo" value="pop" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" parent="1" source="regs" target="ctrl" value="START, KEY&#10;COUNT, IRQ_EN" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9a6700;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="210" />
+              <mxPoint x="650" y="685" />
+              <mxPoint x="794" y="685" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" parent="1" source="ctrl" target="regs" value="STATUS&#10;ERROR[2:0]" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9a6700;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.95;entryY=1;entryDx=0;entryDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="812" />
+              <mxPoint x="620" y="335" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" parent="1" source="ctrl" target="reader" value="input_enable, packet_count" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9a6700;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" parent="1" source="ctrl" target="core" value="key[63:0]&#10;key_load" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9a6700;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" parent="1" source="core" target="ctrl" value="key_ready&#10;load_ready&#10;in_accept" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9a6700;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" parent="1" source="fifo" target="ctrl" value="output_accept = valid &amp; !full&#10;fifo_empty" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9a6700;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1355" y="610" />
+              <mxPoint x="1355" y="804" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" parent="1" source="result" target="ctrl" value="hi_pending" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9a6700;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" parent="1" source="ctrl" target="irq" value="done" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9a6700;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" parent="1" source="regs" target="irq" value="irq_enable" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#9a6700;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="335" />
+              <mxPoint x="290" y="760" />
+              <mxPoint x="325" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="notes" parent="1" value="Граница этапов: регблок и wrapper подтверждены пользователем в ModelSim и Quartus Analysis &amp; Synthesis.&#10;Новый des_packet_ctrl проверен здесь с настоящим des_core; читатель RAM, FIFO и адаптер результата ещё предстоит соединить.&#10;core_reset = i_rst OR soft_reset. Он сбрасывает ядро, контроллер, FIFO и буферы, но не ключевые настройки и RAM.&#10;START разрешён при IDLE/DONE, пустой FIFO, !hi_pending и 1 ≤ BLOCK_COUNT ≤ 256. DONE — после записи всех результатов.&#10;Внутри Avalon адресуется слово: byte_offset &gt;&gt; 2. REGSPACE не содержит программных адресов для S-ROM." style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#475569;fontColor=#172033;fontSize=15;fontFamily=Arial;align=center;verticalAlign=middle;spacing=7;strokeColor=none;align=left;" vertex="1">
+          <mxGeometry x="35" y="1010" width="1650" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" parent="1" source="regs" target="result" value="RESULT_LO/HI: req" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="581" y="85" />
+              <mxPoint x="1685" y="85" />
+              <mxPoint x="1685" y="774" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" parent="1" source="result" target="regs" value="RESULT_LO/HI: ack, data[31:0]; ERROR[4:3]" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#334155;fontColor=#172033;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0.95;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1705" y="839" />
+              <mxPoint x="1705" y="105" />
+              <mxPoint x="629" y="105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

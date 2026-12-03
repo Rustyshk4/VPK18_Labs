@@ -1,0 +1,40 @@
+# Baseline family follows the supplied project. Select the exact FPGA before fitting.
+set_global_assignment -name FAMILY "Stratix II"
+set_global_assignment -name DEVICE AUTO
+set_global_assignment -name TOP_LEVEL_ENTITY des_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "9.1 SP2"
+set_global_assignment -name SDC_FILE des_top.sdc
+set_global_assignment -name USE_TIMEQUEST_TIMING_ANALYZER ON
+set_global_assignment -name AUTO_RAM_TO_LCELL_CONVERSION OFF
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_reg_ce.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_ip.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_fp.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_e.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_p.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_pc1.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_pc2.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_rotl28.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sbox1_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sbox2_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sbox3_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sbox4_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sbox5_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sbox6_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sbox7_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sbox8_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_keygen.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/key_scheduler.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/f_function.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_round.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/des_top.sv
+set_global_assignment -name MIF_FILE ../rom/sbox1.mif
+set_global_assignment -name MIF_FILE ../rom/sbox2.mif
+set_global_assignment -name MIF_FILE ../rom/sbox3.mif
+set_global_assignment -name MIF_FILE ../rom/sbox4.mif
+set_global_assignment -name MIF_FILE ../rom/sbox5.mif
+set_global_assignment -name MIF_FILE ../rom/sbox6.mif
+set_global_assignment -name MIF_FILE ../rom/sbox7.mif
+set_global_assignment -name MIF_FILE ../rom/sbox8.mif
+# All $readmemb paths are relative to the Quartus project working directory.
+set_global_assignment -name SEARCH_PATH ".."
